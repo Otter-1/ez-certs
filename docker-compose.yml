@@ -1,0 +1,9 @@
+services:
+  api:
+    build: ./backend
+    container_name: cert_backend
+    ports:
+      - "8000:8000" # Maps port 8000 on your host to 8000 in the container
+    volumes:
+      - ./backend:/app # CRITICAL: This links your local folder to the container for live-reloading
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
